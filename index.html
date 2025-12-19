@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СУПРЕМАТИСТ | Кафе супрематической кухни</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark: #1C1C1C;
+            --purple: #7A3E9D;
+            --red: #D72638;
+            --pink: #FF5C8A;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Супрематические геометрические элементы */
+        .suprematist-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .sup-circle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: var(--purple);
+        }
+        
+        .sup-square {
+            position: absolute;
+            background-color: var(--red);
+        }
+        
+        .sup-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        .sup-line {
+            position: absolute;
+            background-color: var(--pink);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка в стиле супрематизма */
+        header {
+            background-color: var(--dark);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--purple);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: var(--dark);
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: var(--purple);
+            transform: rotate(45deg);
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--red);
+            border-radius: 50%;
+        }
+        
+        .logo-text h1 {
+            font-size: 32px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--white);
+            text-shadow: 3px 3px 0 var(--purple);
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            color: var(--pink);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 24px;
+            color: var(--pink);
+            cursor: pointer;
+            background-color: var(--dark);
+            padding: 10px;
+            border: 2px solid var(--purple);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--red);
+            color: white;
+            font-size: 14px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Навигация в супрематическом стиле */
+        .tabs {
+            display: flex;
+            background-color: var(--dark);
+            border-radius: 0;
+            margin: 30px 0 20px;
+            padding: 0;
+            border: 3px solid var(--purple);
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            border-right: 3px solid var(--purple);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            background-color: var(--dark);
+            color: var(--white);
+        }
+        
+        .tab:last-child {
+            border-right: none;
+        }
+        
+        .tab:hover {
+            background-color: var(--purple);
+            color: var(--white);
+        }
+        
+        .tab.active {
+            background-color: var(--red);
+            color: var(--white);
+        }
+        
+        /* Секции */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 5px solid var(--pink);
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 10px;
+            background-color: var(--red);
+        }
+        
+        .section-subtitle {
+            color: var(--pink);
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Ингредиенты как добавки */
+        .ingredients-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .ingredient-category {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 3px solid var(--purple);
+            padding: 25px;
+        }
+        
+        .category-title {
+            font-size: 24px;
+            color: var(--pink);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .category-title::before {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background-color: var(--red);
+            display: inline-block;
+        }
+        
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Карточки добавок */
+        .addon-card {
+            background-color: var(--dark);
+            border: 2px solid var(--purple);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .addon-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pink);
+            box-shadow: 0 10px 20px rgba(122, 62, 157, 0.3);
+        }
+        
+        .addon-img {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            background-color: #333;
+            border-bottom: 3px solid var(--purple);
+        }
+        
+        .addon-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .addon-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .addon-price {
+            color: var(--pink);
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .addon-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        
+        .control-btn {
+            background-color: var(--purple);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        
+        .control-btn:hover {
+            background-color: var(--pink);
+        }
+        
+        .control-btn.minus {
+            background-color: var(--red);
+        }
+        
+        .control-btn.minus:hover {
+            background-color: #b32030;
+        }
+        
+        .addon-count {
+            font-size: 24px;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        /* Базовая цена */
+        .base-price {
+            background-color: var(--dark);
+            border: 3px solid var(--red);
+            padding: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .base-price-title {
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .base-price-amount {
+            font-size: 36px;
+            color: var(--pink);
+            font-weight: bold;
+        }
+        
+        /* Готовые позиции */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background-color: var(--dark);
+            border: 3px solid var(--purple);
+            border-radius: 0;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pink);
+        }
+        
+        .product-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            background-color: #333;
+            border-bottom: 3px solid var(--purple);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .product-desc {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+        
+        .product-price {
+            color: var(--pink);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--purple);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--pink);
+            border-color: var(--white);
+        }
+        
+        /* Корзина в супрематическом стиле */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: var(--dark);
+            z-index: 1000;
+            transition: right 0.4s ease;
+            padding: 25px;
+            overflow-y: auto;
+            border-left: 5px solid var(--red);
+        }
+        
+        .cart-modal.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--purple);
+        }
+        
+        .cart-title {
+            font-size: 28px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--pink);
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            background-color: var(--dark);
+            border: 2px solid var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--purple);
+        }
+        
+        .cart-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+        
+        .cart-item-price {
+            color: var(--pink);
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .cart-item-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .cart-item-details.active {
+            max-height: 200px;
+            margin-top: 10px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            padding-top: 10px;
+        }
+        
+        .cart-item-details ul {
+            padding-left: 20px;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 20px 0;
+            border-top: 3px solid var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .total-price {
+            color: var(--pink);
+        }
+        
+        .checkout-btn {
+            background-color: var(--red);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 3px solid transparent;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #b32030;
+            border-color: var(--white);
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: var(--dark);
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            border-top: 5px solid var(--purple);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .footer-text {
+            color: #aaa;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+            color: var(--pink);
+            margin-bottom: 10px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1 0 45%;
+                margin-bottom: 0;
+                border-right: none;
+                border-bottom: 3px solid var(--purple);
+            }
+            
+            .ingredients-grid, .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        /* Анимации */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 0.5s ease;
+        }
+        
+        /* Супрематический акцент */
+        .suprematist-accent {
+            position: absolute;
+            z-index: -1;
+        }
+        
+        .accent-1 {
+            top: 10%;
+            right: 5%;
+            width: 100px;
+            height: 100px;
+            background-color: var(--purple);
+            transform: rotate(45deg);
+        }
+        
+        .accent-2 {
+            bottom: 20%;
+            left: 5%;
+            width: 80px;
+            height: 80px;
+            background-color: var(--red);
+            border-radius: 50%;
+        }
+        
+        .accent-3 {
+            top: 40%;
+            left: 10%;
+            width: 60px;
+            height: 60px;
+            background-color: var(--pink);
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Супрематический фон -->
+    <div class="suprematist-bg" id="suprematist-bg"></div>
+    
+    <!-- Супрематические акценты -->
+    <div class="suprematist-accent accent-1"></div>
+    <div class="suprematist-accent accent-2"></div>
+    <div class="suprematist-accent accent-3"></div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">
+                        <h1>СУПРЕМАТИСТ</h1>
+                        <p>Кафе супрематической кухни</p>
+                    </div>
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="cart-count" id="cart-count">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="sandwich">СУПРЕМА-СЭНДВИЧ</div>
+            <div class="tab" data-tab="eclair">СУПРЕМА-ЭКЛЕР</div>
+            <div class="tab" data-tab="milkshakes">СУПРЕМА-ШЕЙКИ</div>
+            <div class="tab" data-tab="coffee">СУПРЕМА-КОФЕ</div>
+            <div class="tab" data-tab="macarons">СУПРЕМА-МАКАРУНЫ</div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Секция сэндвича -->
+        <section id="sandwich" class="section active">
+            <h2 class="section-title">СУПРЕМА-СЭНДВИЧ</h2>
+            <div class="base-price">
+                <div class="base-price-title">Базовая цена сэндвича:</div>
+                <div class="base-price-amount">150 ₽</div>
+                <p style="color: #aaa; margin-top: 10px;">+ стоимость добавок</p>
+            </div>
+            
+            <div class="ingredients-container">
+                <div class="ingredient-category">
+                    <div class="category-title">ХЛЕБ</div>
+                    <div class="ingredients-grid" id="sandwich-bread">
+                        <!-- Хлеб будет добавлен через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="ingredient-category">
+                    <div class="category-title">МЯСО</div>
+                    <div class="ingredients-grid" id="sandwich-meat">
+                        <!-- Мясо будет добавлено через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="ingredient-category">
+                    <div class="category-title">СЫР</div>
+                    <div class="ingredients-grid" id="sandwich-cheese">
+                        <!-- Сыр будет добавлен через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="ingredient-category">
+                    <div class="category-title">ОВОЩИ</div>
+                    <div class="ingredients-grid" id="sandwich-veggies">
+                        <!-- Овощи будут добавлены через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="ingredient-category">
+                    <div class="category-title">СОУСЫ</div>
+                    <div class="ingredients-grid" id="sandwich-sauces">
+                        <!-- Соусы будут добавлены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция эклеров -->
+        <section id="eclair" class="section">
+            <h2 class="section-title">СУПРЕМА-ЭКЛЕР</h2>
+            <div class="base-price">
+                <div class="base-price-title">Базовая цена эклера:</div>
+                <div class="base-price-amount">120 ₽</div>
+                <p style="color: #aaa; margin-top: 10px;">+ стоимость добавок</p>
+            </div>
+            
+            <div class="ingredients-container">
+                <div class="ingredient-category">
+                    <div class="category-title">КРЕМ</div>
+                    <div class="ingredients-grid" id="eclair-cream">
+                        <!-- Крем будет добавлен через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="ingredient-category">
+                    <div class="category-title">ГЛАЗУРЬ</div>
+                    <div class="ingredients-grid" id="eclair-glaze">
+                        <!-- Глазурь будет добавлена через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="ingredient-category">
+                    <div class="category-title">УКРАШЕНИЯ</div>
+                    <div class="ingredients-grid" id="eclair-toppings">
+                        <!-- Украшения будут добавлены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция милкшейков -->
+        <section id="milkshakes" class="section">
+            <h2 class="section-title">СУПРЕМА-ШЕЙКИ</h2>
+            <div class="products-grid" id="milkshakes-products">
+                <!-- Продукты будут добавлены через JavaScript -->
+            </div>
+        </section>
+
+        <!-- Секция кофе -->
+        <section id="coffee" class="section">
+            <h2 class="section-title">СУПРЕМА-КОФЕ</h2>
+            <div class="products-grid" id="coffee-products">
+                <!-- Продукты будут добавлены через JavaScript -->
+            </div>
+        </section>
+
+        <!-- Секция макарунов -->
+        <section id="macarons" class="section">
+            <h2 class="section-title">СУПРЕМА-МАКАРУНЫ</h2>
+            <div class="products-grid" id="macarons-products">
+                <!-- Продукты будут добавлены через JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Корзина -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h2 class="cart-title">КОРЗИНА</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Товары будут добавлены через JavaScript -->
+        </div>
+        <div class="cart-total">
+            <span>ИТОГО:</span>
+            <span class="total-price" id="total-price">0 ₽</span>
+        </div>
+        <button class="checkout-btn">ОФОРМИТЬ ЗАКАЗ</button>
+    </div>
+
+    <!-- Оверлей для корзины -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    СУПРЕМАТИСТ
+                </div>
+                <p class="footer-text">
+                    Кафе супрематической кухни. Соберите свой идеальный сэндвич или эклер с геометрически точными добавками. 
+                    Супрематизм в каждой детали.
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>10:00 - 23:00</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>+7 (999) 123-45-67</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>ул. Малевича, 15</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные для сайта с правильными изображениями
+        const data = {
+            sandwich: {
+                basePrice: 150,
+                bread: [
+                    { id: 1, name: "Чиабатта", price: 30, img: "https://i.ytimg.com/vi/09IhvRow5xc/maxresdefault.jpg", category: "bread" },
+                    { id: 2, name: "Багет", price: 25, img: "https://smartpress.by/upload/iblock/4e8/zp4dm1auzu9toy7hsh7n37aavyind03o/Frantsuzskiy-baget.jpg", category: "bread" },
+                    { id: 3, name: "Бриошь", price: 35, img: "https://i.ytimg.com/vi/5d9eUgVhRn8/maxresdefault.jpg", category: "bread" }
+                ],
+                meat: [
+                    { id: 4, name: "Курица гриль", price: 80, img: "https://www.tastingtable.com/img/gallery/the-grilling-tip-you-need-for-perfectly-charred-chicken-that-doesnt-burn/l-intro-1730483603.jpg", category: "meat" },
+                    { id: 5, name: "Говядина", price: 100, img: "https://avatars.mds.yandex.net/get-shedevrum/15161213/img_98a5acaea3f911ef8aa19225989a17aa/orig", category: "meat" },
+                    { id: 6, name: "Ветчина", price: 70, img: "https://main-cdn.sbermegamarket.ru/hlr-system/296/045/425/108/185/5/100029484580b0.jpg", category: "meat" },
+                    { id: 7, name: "Бекон", price: 90, img: "https://www.foodrepublic.com/img/gallery/no-more-grease-splatters-the-best-way-to-cook-crispy-mess-free-bacon-isnt-on-the-stove/l-intro-1745586072.jpg", category: "meat" }
+                ],
+                cheese: [
+                    { id: 8, name: "Чеддер", price: 60, img: "https://www.thedailymeal.com/img/gallery/what-gives-cheddar-cheese-that-irresistible-sharpness/l-intro-1699653341.jpg", category: "cheese" },
+                    { id: 9, name: "Моцарелла", price: 50, img: "https://e3.edimdoma.ru/data/posts/0004/0911/40911-ed4_big_wide.jpg?1761759746", category: "cheese" },
+                    { id: 10, name: "Гауда", price: 55, img: "https://cheese-lab.ru/wp-content/uploads/2025/05/photo_2025-11-20_22-45-29-1-1-1.jpg", category: "cheese" }
+                ],
+                veggies: [
+                    { id: 11, name: "Помидор", price: 20, img: "https://i.pinimg.com/736x/e4/dc/59/e4dc591c49c9922dec2391c98b6f5f92.jpg", category: "veggies" },
+                    { id: 12, name: "Салат", price: 15, img: "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-21/382/444/596/151/610/100028693981b0.jpg", category: "veggies" },
+                    { id: 13, name: "Лук", price: 10, img: "https://avatars.mds.yandex.net/i?id=e432abb0b3e0e7b40c1632f4928372a7_l-4937470-images-thumbs&n=13", category: "veggies" },
+                    { id: 14, name: "Огурец", price: 15, img: "https://agrokomplexshop.ru/upload/resize_cache/iblock/0ca/ubvq0tlwj0r29k8xg86n2snjccm3jtnt/800_800_140cd750bba9870f18aada2478b24840a/dce2144b-9599-11ee-ab93-00155d0a8003_e208fb14-4442-11ef-ab3e-00155d0a9c03.jpg", category: "veggies" }
+                ],
+                sauces: [
+                    { id: 15, name: "Барбекю", price: 25, img: "https://isosushi.ru/wp-content/uploads/2021/12/img_9492.jpeg", category: "sauces" },
+                    { id: 16, name: "Горчица", price: 15, img: "https://avatars.mds.yandex.net/i?id=7eadd5ee08d894a8ddb73745bf6156001e889f01-5216821-images-thumbs&n=13", category: "sauces" },
+                    { id: 17, name: "Майонез", price: 15, img: "https://avatars.mds.yandex.net/i?id=966a563a262cada754a97de6e092be20_l-9069209-images-thumbs&n=13", category: "sauces" },
+                    { id: 18, name: "Кетчуп", price: 15, img: "https://avatars.mds.yandex.net/i?id=03edfdc3a6b5d126f5240397fa99ecad_l-4571839-images-thumbs&n=13", category: "sauces" }
+                ]
+            },
+            eclair: {
+                basePrice: 120,
+                cream: [
+                    { id: 19, name: "Шоколадный", price: 40, img: "https://i.pinimg.com/736x/af/9e/9b/af9e9bc6caf15ac5927863232983b229.jpg", category: "cream" },
+                    { id: 20, name: "Ванильный", price: 35, img: "https://static.tildacdn.com/tild3963-6234-4462-b737-366237326235/IMG_7506__.jpg", category: "cream" },
+                    { id: 21, name: "Крем-брюле", price: 45, img: "https://images.uzum.uz/clpsfhl6sfhsc0unri30/original.jpg", category: "cream" }
+                ],
+                glaze: [
+                    { id: 22, name: "Шоколадная", price: 25, img: "https://cdnn1.img.sputnik.tj/img/102937/79/1029377980_0:0:1000:750_1920x0_80_0_0_6f0d416f52a4f48efdaa5a04432cf778.jpg", category: "glaze" },
+                    { id: 23, name: "Белая", price: 25, img: "https://lavkakonditera.ru/upload/resize_cache/iblock/285/67wcvrlnc8zwignxc9g0sob6z0ud3d2a/1170_500_2/Гляссаж-Топ-Декор-1кг.jpg", category: "glaze" },
+                    { id: 24, name: "Карамельная", price: 30, img: "https://aman.by/wp-content/uploads/2022/12/Глазурь-зеркальная-MIRROR-CARAMEL-Миррор-карамель.jpg", category: "glaze" }
+                ],
+                toppings: [
+                    { id: 25, name: "Грецкие орехи", price: 20, img: "https://www.gorodche.ru/wp-content/uploads/2023/10/grec103921.jpg", category: "toppings" },
+                    { id: 26, name: "Миндаль", price: 25, img: "https://avatars.mds.yandex.net/i?id=3a06d6956ac099eb29624daa0f2e8973_l-5652108-images-thumbs&n=13", category: "toppings" },
+                    { id: 27, name: "Кокосовая стружка", price: 15, img: "https://avatars.mds.yandex.net/i?id=4675666b0b6dd5158b18d8776722643e_l-4120632-images-thumbs&n=13", category: "toppings" },
+                    { id: 28, name: "Цветная посыпка", price: 15, img: "https://avatars.mds.yandex.net/get-mpic/10352132/2a000001926bd748ff296ed5c5f02e326afd/orig", category: "toppings" }
+                ]
+            },
+            milkshakes: [
+                { id: 29, name: "Шоколадный", price: 180, img: "https://i.pinimg.com/736x/07/f0/41/07f041d41979599297efd5886182961e.jpg", desc: "Насыщенный шоколадный супрема-шейк" },
+                { id: 30, name: "Клубничный", price: 170, img: "https://i.pinimg.com/474x/ed/fd/23/edfd236bb3d24c49509c76b037603e6e.jpg?nii=t", desc: "Освежающий клубничный супрема-шейк" },
+                { id: 31, name: "Ванильный", price: 160, img: "https://www.allrecipes.com/thmb/40PQTkrHc9xr5n02yl8AmL8QEMA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-48974-vanilla-milkshake-hero-2x1-1e485ed5f8484d6ba1c87c87cc72cd9f.jpg", desc: "Нежный ванильный супрема-шейк" },
+                { id: 32, name: "Банановый", price: 165, img: "https://www.tastingtable.com/img/gallery/creamy-banana-pudding-milkshake-recipe/l-intro-1725314028.jpg", desc: "Сливочный банановый супрема-шейк" }
+            ],
+            coffee: [
+                { id: 33, name: "Эспрессо", price: 120, img: "https://chillesta.ru/wp-content/uploads/2025/06/cup-coffee-with-word-latte-it.jpg", desc: "Крепкий супрема-эспрессо" },
+                { id: 34, name: "Капучино", price: 150, img: "https://avatars.mds.yandex.net/i?id=1caa8d5782bbb457d3e6c5c004ce387e_l-2480510-images-thumbs&n=13", desc: "Супрема-капучино с геометрической пенкой" },
+                { id: 35, name: "Латте", price: 160, img: "https://comments.ua/img/publications/qBeAu-XiN6WFeus-q6ASVBsx1iYl-Eo2.jpg", desc: "Нежный супрема-латте" },
+                { id: 36, name: "Американо", price: 130, img: "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2025/3/americanojpg-QM58KAPYxk_4JftflGa_hA.jpg?w=1270&amp;h=675&amp;mode=crop&amp;scale=both", desc: "Супрема-американо" }
+            ],
+            macarons: [
+                { id: 37, name: "Ванильный", price: 90, img: "https://i.pinimg.com/736x/8b/f4/1f/8bf41f2c6d1346a7e25bb627c99cd77c.jpg", desc: "Геометрический ванильный макарун" },
+                { id: 38, name: "Шоколадный", price: 95, img: "https://avatars.mds.yandex.net/i?id=d7134fbd71d54142f5ce1acd446e766a_l-9888116-images-thumbs&n=13", desc: "Супрема-шоколадный макарун" },
+                { id: 39, name: "Малиновый", price: 100, img: "https://cdn.puzzlegarage.com/img/puzzle/6/5094_preview_r.v1.jpg", desc: "Геометрический малиновый макарун" },
+                { id: 40, name: "Фисташковый", price: 110, img: "https://i.pinimg.com/736x/9f/ed/b5/9fedb5e393904189260ef6835f0a918a.jpg", desc: "Супрема-фисташковый макарун" }
+            ]
+        };
+
+        // Состояние приложения
+        const state = {
+            cart: [],
+            sandwichIngredients: {},
+            eclairIngredients: {},
+            activeTab: 'sandwich'
+        };
+
+        // Создание супрематического фона
+        function createSuprematistBackground() {
+            const container = document.getElementById('suprematist-bg');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 15; i++) {
+                const type = Math.floor(Math.random() * 4);
+                const size = Math.random() * 80 + 20;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const rotation = Math.random() * 360;
+                const color = [getComputedStyle(document.documentElement).getPropertyValue('--purple'), 
+                              getComputedStyle(document.documentElement).getPropertyValue('--red'),
+                              getComputedStyle(document.documentElement).getPropertyValue('--pink')][Math.floor(Math.random() * 3)];
+                
+                let element;
+                
+                switch(type) {
+                    case 0: // Круг
+                        element = document.createElement('div');
+                        element.className = 'sup-circle';
+                        element.style.width = `${size}px`;
+                        element.style.height = `${size}px`;
+                        element.style.left = `${left}%`;
+                        element.style.top = `${top}%`;
+                        element.style.backgroundColor = color;
+                        break;
+                    case 1: // Квадрат
+                        element = document.createElement('div');
+                        element.className = 'sup-square';
+                        element.style.width = `${size}px`;
+                        element.style.height = `${size}px`;
+                        element.style.left = `${left}%`;
+                        element.style.top = `${top}%`;
+                        element.style.transform = `rotate(${rotation}deg)`;
+                        element.style.backgroundColor = color;
+                        break;
+                    case 2: // Треугольник
+                        element = document.createElement('div');
+                        element.className = 'sup-triangle';
+                        element.style.borderWidth = `0 ${size/2}px ${size}px ${size/2}px`;
+                        element.style.borderColor = `transparent transparent ${color} transparent`;
+                        element.style.left = `${left}%`;
+                        element.style.top = `${top}%`;
+                        break;
+                    case 3: // Линия
+                        element = document.createElement('div');
+                        element.className = 'sup-line';
+                        element.style.width = `${size * 2}px`;
+                        element.style.height = `${size/5}px`;
+                        element.style.left = `${left}%`;
+                        element.style.top = `${top}%`;
+                        element.style.transform = `rotate(${rotation}deg)`;
+                        element.style.backgroundColor = color;
+                        break;
+                }
+                
+                container.appendChild(element);
+            }
+        }
+
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', () => {
+            createSuprematistBackground();
+            renderSandwichIngredients();
+            renderEclairIngredients();
+            renderMilkshakes();
+            renderCoffee();
+            renderMacarons();
+            setupEventListeners();
+            updateCartCount();
+        });
+
+        // Рендер добавок для сэндвича
+        function renderSandwichIngredients() {
+            // Хлеб
+            renderIngredientCategory('sandwich-bread', data.sandwich.bread, 'sandwich');
+            
+            // Мясо
+            renderIngredientCategory('sandwich-meat', data.sandwich.meat, 'sandwich');
+            
+            // Сыр
+            renderIngredientCategory('sandwich-cheese', data.sandwich.cheese, 'sandwich');
+            
+            // Овощи
+            renderIngredientCategory('sandwich-veggies', data.sandwich.veggies, 'sandwich');
+            
+            // Соусы
+            renderIngredientCategory('sandwich-sauces', data.sandwich.sauces, 'sandwich');
+        }
+
+        // Рендер добавок для эклеров
+        function renderEclairIngredients() {
+            // Крем
+            renderIngredientCategory('eclair-cream', data.eclair.cream, 'eclair');
+            
+            // Глазурь
+            renderIngredientCategory('eclair-glaze', data.eclair.glaze, 'eclair');
+            
+            // Украшения
+            renderIngredientCategory('eclair-toppings', data.eclair.toppings, 'eclair');
+        }
+
+        // Рендер категории добавок
+        function renderIngredientCategory(containerId, ingredients, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            ingredients.forEach(ingredient => {
+                const count = type === 'sandwich' 
+                    ? state.sandwichIngredients[ingredient.id] || 0 
+                    : state.eclairIngredients[ingredient.id] || 0;
+                
+                const card = document.createElement('div');
+                card.className = 'addon-card';
+                card.innerHTML = `
+                    <div class="addon-img" style="background-image: url('${ingredient.img}')"></div>
+                    <div class="addon-info">
+                        <div class="addon-name">${ingredient.name}</div>
+                        <div class="addon-price">${ingredient.price} ₽</div>
+                        <div class="addon-controls">
+                            <button class="control-btn minus" data-id="${ingredient.id}" data-type="${type}">-</button>
+                            <div class="addon-count">${count}</div>
+                            <button class="control-btn plus" data-id="${ingredient.id}" data-type="${type}">+</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Рендер милкшейков
+        function renderMilkshakes() {
+            const container = document.getElementById('milkshakes-products');
+            container.innerHTML = '';
+            
+            data.milkshakes.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img" style="background-image: url('${product.img}')"></div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-desc">${product.desc}</div>
+                        <div class="product-price">${product.price} ₽</div>
+                        <button class="add-to-cart" data-id="${product.id}" data-type="milkshake">Добавить</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Рендер кофе
+        function renderCoffee() {
+            const container = document.getElementById('coffee-products');
+            container.innerHTML = '';
+            
+            data.coffee.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img" style="background-image: url('${product.img}')"></div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-desc">${product.desc}</div>
+                        <div class="product-price">${product.price} ₽</div>
+                        <button class="add-to-cart" data-id="${product.id}" data-type="coffee">Добавить</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Рендер макарунов
+        function renderMacarons() {
+            const container = document.getElementById('macarons-products');
+            container.innerHTML = '';
+            
+            data.macarons.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img" style="background-image: url('${product.img}')"></div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-desc">${product.desc}</div>
+                        <div class="product-price">${product.price} ₽</div>
+                        <button class="add-to-cart" data-id="${product.id}" data-type="macaron">Добавить</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Переключение вкладок
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+
+            // Открытие/закрытие корзины
+            document.getElementById('cart-icon').addEventListener('click', openCart);
+            document.getElementById('close-cart').addEventListener('click', closeCart);
+            document.getElementById('overlay').addEventListener('click', closeCart);
+
+            // Обработка кликов на кнопки добавок
+            document.addEventListener('click', (e) => {
+                // Кнопки плюс/минус для добавок
+                if (e.target.classList.contains('plus') || e.target.classList.contains('minus')) {
+                    const button = e.target;
+                    const id = parseInt(button.getAttribute('data-id'));
+                    const type = button.getAttribute('data-type');
+                    const isPlus = button.classList.contains('plus');
+                    
+                    handleIngredientChange(id, type, isPlus);
+                }
+                
+                // Кнопки добавления в корзину для готовых продуктов
+                if (e.target.classList.contains('add-to-cart')) {
+                    const button = e.target;
+                    const id = parseInt(button.getAttribute('data-id'));
+                    const type = button.getAttribute('data-type');
+                    
+                    addProductToCart(id, type);
+                }
+                
+                // Развернуть/свернуть детали заказа в корзине
+                if (e.target.closest('.cart-item-header')) {
+                    const header = e.target.closest('.cart-item-header');
+                    const details = header.nextElementSibling;
+                    details.classList.toggle('active');
+                }
+            });
+
+            // Кнопка оформления заказа
+            document.querySelector('.checkout-btn').addEventListener('click', () => {
+                if (state.cart.length === 0) {
+                    alert('КОРЗИНА ПУСТА! ДОБАВЬТЕ СУПРЕМАТИЧЕСКИЕ ПРОДУКТЫ!');
+                    return;
+                }
+                alert('СПАСИБО ЗА СУПРЕМАТИЧЕСКИЙ ЗАКАЗ! МЫ СКОРО СВЯЖЕМСЯ С ВАМИ!');
+                state.cart = [];
+                state.sandwichIngredients = {};
+                state.eclairIngredients = {};
+                updateCartCount();
+                renderCart();
+                renderSandwichIngredients();
+                renderEclairIngredients();
+                closeCart();
+            });
+        }
+
+        // Переключение вкладок
+        function switchTab(tabId) {
+            // Обновляем активную вкладку
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Обновляем активную секцию
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            state.activeTab = tabId;
+        }
+
+        // Обработка изменения количества добавок
+        function handleIngredientChange(id, type, isPlus) {
+            const stateObj = type === 'sandwich' ? state.sandwichIngredients : state.eclairIngredients;
+            
+            if (isPlus) {
+                stateObj[id] = (stateObj[id] || 0) + 1;
+            } else {
+                if (stateObj[id] && stateObj[id] > 0) {
+                    stateObj[id] -= 1;
+                }
+            }
+            
+            // Перерендериваем добавки
+            if (type === 'sandwich') {
+                renderSandwichIngredients();
+            } else {
+                renderEclairIngredients();
+            }
+            
+            // Обновляем счетчик корзины
+            updateCartCount();
+        }
+
+        // Добавление готового продукта в корзину
+        function addProductToCart(id, type) {
+            let product;
+            
+            // Находим продукт по типу и id
+            switch(type) {
+                case 'milkshake':
+                    product = data.milkshakes.find(p => p.id === id);
+                    break;
+                case 'coffee':
+                    product = data.coffee.find(p => p.id === id);
+                    break;
+                case 'macaron':
+                    product = data.macarons.find(p => p.id === id);
+                    break;
+            }
+            
+            if (!product) return;
+            
+            // Добавляем продукт в корзину
+            state.cart.push({
+                id: Date.now(),
+                name: product.name,
+                price: product.price,
+                type: 'product',
+                details: []
+            });
+            
+            // Анимация кнопки
+            const button = document.querySelector(`.add-to-cart[data-id="${id}"]`);
+            button.classList.add('pulse');
+            setTimeout(() => button.classList.remove('pulse'), 500);
+            
+            updateCartCount();
+            renderCart();
+        }
+
+        // Обновление счетчика корзины
+        function updateCartCount() {
+            // Подсчитываем общее количество товаров в корзине
+            let count = state.cart.length;
+            
+            // Добавляем сэндвич, если есть выбранные добавки
+            const sandwichIngredientsCount = Object.values(state.sandwichIngredients).reduce((a, b) => a + b, 0);
+            if (sandwichIngredientsCount > 0) {
+                count++; // Только один сэндвич
+            }
+            
+            // Добавляем эклер, если есть выбранные добавки
+            const eclairIngredientsCount = Object.values(state.eclairIngredients).reduce((a, b) => a + b, 0);
+            if (eclairIngredientsCount > 0) {
+                count++; // Только один эклер
+            }
+            
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Открытие корзины
+        function openCart() {
+            // Перед открытием обновляем корзину
+            updateCart();
+            renderCart();
+            
+            document.getElementById('cart-modal').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        // Закрытие корзины
+        function closeCart() {
+            document.getElementById('cart-modal').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Обновление корзины (добавление кастомизированных товаров)
+        function updateCart() {
+            // Удаляем старые сэндвичи и эклеры из корзины
+            state.cart = state.cart.filter(item => item.type !== 'sandwich' && item.type !== 'eclair');
+            
+            // Добавляем сэндвич, если есть выбранные добавки
+            const sandwichIngredientsCount = Object.values(state.sandwichIngredients).reduce((a, b) => a + b, 0);
+            if (sandwichIngredientsCount > 0) {
+                let sandwichPrice = data.sandwich.basePrice;
+                const ingredientsList = [];
+                
+                // Собираем все добавки для сэндвича
+                Object.keys(data.sandwich).forEach(category => {
+                    if (category !== 'basePrice' && Array.isArray(data.sandwich[category])) {
+                        data.sandwich[category].forEach(ingredient => {
+                            const count = state.sandwichIngredients[ingredient.id] || 0;
+                            if (count > 0) {
+                                sandwichPrice += ingredient.price * count;
+                                ingredientsList.push(`${ingredient.name} x${count}`);
+                            }
+                        });
+                    }
+                });
+                
+                // Проверяем, не добавлен ли уже сэндвич
+                const existingSandwichIndex = state.cart.findIndex(item => item.type === 'sandwich');
+                if (existingSandwichIndex === -1) {
+                    state.cart.push({
+                        id: Date.now(),
+                        name: "СУПРЕМА-СЭНДВИЧ",
+                        price: sandwichPrice,
+                        type: 'sandwich',
+                        details: ingredientsList
+                    });
+                } else {
+                    // Обновляем существующий сэндвич
+                    state.cart[existingSandwichIndex].price = sandwichPrice;
+                    state.cart[existingSandwichIndex].details = ingredientsList;
+                }
+            }
+            
+            // Добавляем эклер, если есть выбранные добавки
+            const eclairIngredientsCount = Object.values(state.eclairIngredients).reduce((a, b) => a + b, 0);
+            if (eclairIngredientsCount > 0) {
+                let eclairPrice = data.eclair.basePrice;
+                const ingredientsList = [];
+                
+                // Собираем все добавки для эклера
+                Object.keys(data.eclair).forEach(category => {
+                    if (category !== 'basePrice' && Array.isArray(data.eclair[category])) {
+                        data.eclair[category].forEach(ingredient => {
+                            const count = state.eclairIngredients[ingredient.id] || 0;
+                            if (count > 0) {
+                                eclairPrice += ingredient.price * count;
+                                ingredientsList.push(`${ingredient.name} x${count}`);
+                            }
+                        });
+                    }
+                });
+                
+                // Проверяем, не добавлен ли уже эклер
+                const existingEclairIndex = state.cart.findIndex(item => item.type === 'eclair');
+                if (existingEclairIndex === -1) {
+                    state.cart.push({
+                        id: Date.now(),
+                        name: "СУПРЕМА-ЭКЛЕР",
+                        price: eclairPrice,
+                        type: 'eclair',
+                        details: ingredientsList
+                    });
+                } else {
+                    // Обновляем существующий эклер
+                    state.cart[existingEclairIndex].price = eclairPrice;
+                    state.cart[existingEclairIndex].details = ingredientsList;
+                }
+            }
+        }
+
+        // Рендер корзины
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            
+            container.innerHTML = '';
+            
+            if (state.cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #aaa; padding: 20px;">КОРЗИНА ПУСТА</p>';
+                totalPriceElement.textContent = '0 ₽';
+                return;
+            }
+            
+            let totalPrice = 0;
+            
+            state.cart.forEach(item => {
+                totalPrice += item.price;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-header">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price} ₽</div>
+                    </div>
+                    <div class="cart-item-details ${item.details.length > 0 ? '' : 'active'}">
+                        ${item.details.length > 0 ? '<ul>' + item.details.map(detail => `<li>${detail}</li>`).join('') + '</ul>' : ''}
+                    </div>
+                `;
+                container.appendChild(cartItem);
+            });
+            
+            totalPriceElement.textContent = `${totalPrice} ₽`;
+        }
+    </script>
+</body>
+</html>
